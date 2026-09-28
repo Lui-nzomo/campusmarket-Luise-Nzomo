@@ -4,7 +4,7 @@
 function getCart() {
   var cartText = localStorage.getItem("cart");
   if (cartText === null) {
-    return []; // nothing saved yet, start with an empty cart
+    return []; 
   }
   return JSON.parse(cartText);
 }
@@ -50,7 +50,7 @@ function removeFromCart(name) {
   updateCartDisplay();
 }
 
-//drawing the cart badge and dropdown
+// drawing the cart badge and dropdown
 
 function updateCartDisplay() {
   var badge = document.getElementById("cartCount");
@@ -99,7 +99,7 @@ function updateCartDisplay() {
   }
 }
 
-//set everything up once the page has loaded
+// set everything up once the page has loaded
 
 document.addEventListener("DOMContentLoaded", function () {
 
@@ -120,13 +120,24 @@ document.addEventListener("DOMContentLoaded", function () {
   for (var i = 0; i < addButtons.length; i++) {
     addButtons[i].addEventListener("click", function () {
       var listing = this.closest(".listing");
+      var qtyInput = listing.querySelector(".qty-input");
       var name = listing.getAttribute("data-name");
       var price = parseFloat(listing.getAttribute("data-price"));
-      var qtyInput = listing.querySelector(".qty-input");
-      var quantity = parseInt(qtyInput.value);
+      var raw = String(qtyInput.value).trim();
+      var quantity = Number(raw);
 
-      if (isNaN(quantity) || quantity < 1) {
-        quantity = 1;
+      var isValid =
+        raw !== "" &&
+        isFinite(quantity) &&
+        quantity >= 1 &&
+        Math.floor(quantity) === quantity;
+
+      if (!isValid) {
+        // let app.js show the specific message — do NOT add to cart
+        if (typeof updateTotal === "function") {
+          updateTotal(qtyInput);
+        }
+        return;
       }
 
       addToCart(name, price, quantity);
