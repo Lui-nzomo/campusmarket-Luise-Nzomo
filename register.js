@@ -13,7 +13,7 @@ document.addEventListener("DOMContentLoaded", function () {
   var showPassword = document.getElementById("showPassword");
   var formMessage = document.getElementById("formMessage");
 
-  // ---- interactive element: show/hide password ----
+  // interactive element: show/hide password 
   showPassword.addEventListener("change", function () {
     if (showPassword.checked) {
       password.type = "text";
@@ -24,9 +24,8 @@ document.addEventListener("DOMContentLoaded", function () {
     }
   });
 
-  // ---- live message while typing the confirm password box ----
-  // this message appears and disappears as the user types,
-  // before they even try to submit the form
+  // live message while typing the confirm password box 
+
   confirmPassword.addEventListener("input", function () {
     var errorBox = document.getElementById("confirmPasswordError");
 
@@ -78,7 +77,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     // show a final message and only "submit" if everything passed
     if (isValid) {
-      formMessage.textContent = "Account created! (this is a demo, nothing was actually saved)";
+      formMessage.textContent = "Account created successfully!";
       formMessage.style.color = "green";
       form.reset();
     } else {

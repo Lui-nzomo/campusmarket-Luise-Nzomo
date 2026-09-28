@@ -4,6 +4,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Register - CampusMarket</title>
+  <link rel="icon" type="image/x-ic" href="campus market logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -14,15 +18,23 @@
       <span class="site-name">Campus<span class="highlight">Market</span></span>
     </a>
 
-    <nav>
-      <ul>
-        <li><a href="index.html">Home</a></li>
-        <li><a href="catalog.html">Browse Listings</a></li>
-        <li><a href="catalog.html#categories">Categories</a></li>
-        <li><a href="register.html">Register</a></li>
-        <li><a href="catalog.html" class="post-btn">Post an Item</a></li>
-      </ul>
-    </nav>
+    <form class="search-form" action="catalog.html" method="get">
+      <input type="text" name="search" class="search-box" placeholder="Search products, categories...">
+      <button type="submit" class="search-btn">Search</button>
+    </form>
+
+    <div class="header-icons">
+      <a href="register.html">Account</a>
+      <a href="index.html#how-it-works">Help</a>
+      <button id="cartIcon" class="cart-icon">
+        🛒 <span id="cartCount" class="cart-badge">0</span>
+      </button>
+      <div id="cartPanel" class="cart-panel">
+        <h3>Your Cart</h3>
+        <div id="cartItems"></div>
+        <p id="cartTotal">Total: KSh 0</p>
+      </div>
+    </div>
   </header>
 
   <main>
@@ -72,15 +84,51 @@
 
   </main>
 
- <footer>
-    <p>CampusMarket</p>
-    <ul>
-      <li><a href="catalog.html">Browse Listings</a></li>
-      <li><a href="index.html#how-it-works">How it Works</a></li>
-    </ul>
-    <p class="footer-bottom">© 2026 CampusMarket Server. Powered by LookyTech<a href="index.html" target="_blank">CampusMarket Theme</a></p>
+  <footer>
+    <div class="footer-top">
+
+      <div class="footer-col footer-brand">
+        <p class="footer-logo">Campus<span class="accent">Market</span></p>
+        <p>Buy and sell with students on your own campus.</p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Shop</h4>
+        <ul>
+          <li><a href="catalog.html">All Listings</a></li>
+          <li><a href="catalog.html?category=Textbooks">Textbooks</a></li>
+          <li><a href="catalog.html?category=Furniture">Furniture</a></li>
+          <li><a href="catalog.html?category=Electronics">Electronics</a></li>
+          <li><a href="catalog.html?category=Bikes">Bikes</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Account</h4>
+        <ul>
+          <li><a href="register.html">Register</a></li>
+          <li><a href="index.html#how-it-works">How it Works</a></li>
+          <li><a href="catalog.html">Browse Listings</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Get in Touch</h4>
+        <p>Questions? Ask in your hall group chat.</p>
+        <div class="footer-social">
+          <a href="#">Instagram</a>
+          <a href="#">WhatsApp</a>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+      <p>&copy; 2026 CampusMarket. All rights reserved.</p>
+    </div>
   </footer>
 
   <script src="register.js"></script>
+  <script src="cart.js"></script>
 </body>
 </html>

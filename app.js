@@ -2,7 +2,7 @@
 // Handles the search box, the category buttons, and the quantity x price total
 // for the catalog page.
 
-// keeps track of which category button is currently selected
+
 var currentCategory = "all";
 
 // runs every time someone types in the search box
@@ -63,3 +63,28 @@ function updateTotal(inputElement) {
     totalBox.textContent = "Total: KSh " + total;
   }
 }
+
+// runs once the catalog page has finished loading
+document.addEventListener("DOMContentLoaded", function () {
+  var params = new URLSearchParams(window.location.search);
+  var searchParam = params.get("search");
+  var categoryParam = params.get("category");
+
+  if (searchParam) {
+    document.getElementById("searchInput").value = searchParam;
+  }
+
+  if (categoryParam) {
+    setCategory(categoryParam); // this also runs filterListings for us
+  } else {
+    filterListings();
+  }
+
+  var headerSearchForm = document.getElementById("headerSearchForm");
+  if (headerSearchForm) {
+    headerSearchForm.addEventListener("submit", function (event) {
+      event.preventDefault();
+    });
+  }
+
+});
