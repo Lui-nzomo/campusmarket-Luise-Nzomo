@@ -4,17 +4,18 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>CampusMarket</title>
-  <link rel="icon" type="image/x-ic" href="campus market logo.png">
+  <link rel="icon" type="image/png" href="campus_market_logo.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
+  <script src="theme.js"></script>
 </head>
 <body>
 
   <header>
     <a href="index.html" class="logo-link">
-      <img src="campus market logo.png" alt="CampusMarket logo" class="logo-img">
+      <img src="campus_market_logo.png" alt="CampusMarket logo" class="logo-img">
       <span class="site-name">Campus<span class="highlight">Market</span></span>
     </a>
 
@@ -26,7 +27,7 @@
     <div class="header-icons">
       <a href="register.html">Account</a>
       <a href="index.html#how-it-works">Help</a>
-      <button id="cartIcon" class="cart-icon">
+      <button id="cartIcon" class="cart-icon" type="button" aria-label="Open cart">
         🛒
         <span id="cartCount" class="cart-badge">0</span>
       </button>
@@ -43,10 +44,10 @@
     <ul>
       <li><a href="catalog.html">All</a></li>
       <li><a href="catalog.html?category=Textbooks"> Textbooks</a></li>
-      <li><a href="catalog.html?category=Furniture">Furniture</a></li>
+      <li><a href="catalog.html?category=Furniture"> Furniture</a></li>
       <li><a href="catalog.html?category=Electronics"> Electronics</a></li>
       <li><a href="catalog.html?category=Bikes"> Bikes</a></li>
-      <li><a href="catalog.html?category=Sports">Sports</a></li>
+      <li><a href="catalog.html?category=Sports"> Sports</a></li>
     </ul>
   </nav>
 
@@ -64,7 +65,7 @@
 
         <div class="promo-actions">
           <a href="catalog.html" class="btn">Shop Now <span>→</span></a>
-          <span class="delivery-pill"><strong>⚡ 24H</strong> Fast campus delivery</span>
+          <span class="delivery-pill"><strong> 24H</strong> Fast campus delivery</span>
         </div>
 
         <div class="promo-trust">
@@ -76,8 +77,8 @@
 
       <div class="promo-image">
         <div class="promo-image-card">
-          <div class="image-badge">🔥 Trending on campus</div>
-          <img src="campus banner.png" alt="Campus Market shopping experience">
+          <div class="image-badge"> Trending on campus</div>
+          <img src="campus_banner.png" alt="Smiling student holding a phone that shows the Campus Market app, with textbooks, snacks and electronics beside her">
         </div>
       </div>
     </section>
@@ -85,93 +86,23 @@
     <!-- product picks, styled like a store's homepage -->
       
 
-    <section class="recommended" >
+    <section class="recommended">
       <div class="recommended-header">
         <h2>Recommended for you</h2>
         <a href="catalog.html" class="see-all">See All &rarr;</a>
       </div>
 
-      <div class="product-row">
+      <!-- loading state: shown before the fetch, hidden when it settles -->
+      <p id="homeStatus" class="load-status" role="status">Loading products...</p>
 
-        <a href="catalog.html" class="product-card">
-          <img src="Textbook.png" alt="Calculus textbook">
-          <p class="product-title">Calculus: Early Transcendentals, 8th ed.</p>
-          <p class="rating">★★★★☆ (24)</p>
-          <p class="price-row">
-            <span class="price">KSh 1,400</span>
-          </p>
-          <p class="price-row">
-            <span class="old-price">KSh 2,200</span>
-            <span class="discount-badge">-36%</span>
-          </p>
-        </a>
-
-        <a href="catalog.html" class="product-card">
-          <img src="lamp.png" alt="Desk lamp">
-          <p class="product-title">Desk lamp with LED bulb</p>
-          <p class="rating">★★★★★ (9)</p>
-          <p class="price-row">
-            <span class="price">KSh 850</span>
-          </p>
-          <p class="price-row">
-            <span class="old-price">KSh 1,200</span>
-            <span class="discount-badge">-29%</span>
-          </p>
-        </a>
-
-        <a href="catalog.html" class="product-card">
-          <img src="calculator.png" alt="Scientific calculator">
-          <p class="product-title">Casio fx-991EX Calculator</p>
-          <p class="rating">★★★★☆ (41)</p>
-          <p class="price-row">
-            <span class="price">KSh 2,100</span>
-          </p>
-          <p class="price-row">
-            <span class="old-price">KSh 2,800</span>
-            <span class="discount-badge">-25%</span>
-          </p>
-        </a>
-
-        <a href="catalog.html" class="product-card">
-          <img src="commuter bike.png" alt="Commuter bike">
-          <p class="product-title">Commuter Bike, 54cm frame</p>
-          <p class="rating">★★★★☆ (17)</p>
-          <p class="price-row">
-            <span class="price">KSh 9,500</span>
-          </p>
-          <p class="price-row">
-            <span class="old-price">KSh 12,000</span>
-            <span class="discount-badge">-21%</span>
-          </p>
-        </a>
-
-        <a href="catalog.html" class="product-card">
-          <img src="minifridge.png" alt="Mini fridge">
-          <p class="product-title">Mini Fridge, 45L</p>
-          <p class="rating">★★★☆☆ (6)</p>
-          <p class="price-row">
-            <span class="price">KSh 6,200</span>
-          </p>
-          <p class="price-row">
-            <span class="old-price">KSh 8,000</span>
-            <span class="discount-badge">-23%</span>
-          </p>
-        </a>
-
-        <a href="catalog.html" class="product-card">
-          <img src="tent.png" alt="Two person tent">
-          <p class="product-title">2-Person Tent</p>
-          <p class="rating">★★★★★ (13)</p>
-          <p class="price-row">
-            <span class="price">KSh 3,750</span>
-          </p>
-          <p class="price-row">
-            <span class="old-price">KSh 5,000</span>
-            <span class="discount-badge">-25%</span>
-          </p>
-        </a>
-
+      <!-- failure state -->
+      <div id="homeError" class="load-error" role="alert" hidden>
+        <p id="homeErrorText"></p>
+        <button type="button" class="btn" id="homeRetry">Try again</button>
       </div>
+
+      <!-- cards are built from products.json by products.js -->
+      <div class="product-row" id="productRow"></div>
     </section>
     <section class="how-it-works" id="how-it-works">
       <h2>How it works</h2>
@@ -207,6 +138,38 @@
       </div>
     </section>
 
+  <section class="testimonials">
+      <h2>Loved by students</h2>
+      <p class="section-subtitle">Sample reviews</p>
+      <div class="testimonial-row">
+        <figure class="testimonial"><blockquote>Sold my old textbook in one afternoon and met the buyer at the library steps.</blockquote><figcaption>Kelvin O. &middot; Engineering</figcaption></figure>
+        <figure class="testimonial"><blockquote>Found a desk lamp for half the shop price. Honest seller, quick handover.</blockquote><figcaption>Amina W. &middot; Hall 4</figcaption></figure>
+        <figure class="testimonial"><blockquote>Easy to browse, and I love saving items to compare before I buy.</blockquote><figcaption>Tom N. &middot; Science</figcaption></figure>
+      </div>
+    </section>
+
+    <section class="faq">
+      <h2>Frequently asked questions</h2>
+      <div class="faq-list">
+        <details><summary>Is CampusMarket free to use?</summary><p>Yes. There are no listing fees and no commission on sales.</p></details>
+        <details><summary>How do I pay for an item?</summary><p>Agree on payment with the seller when you meet on campus.</p></details>
+        <details><summary>Where should I meet the seller?</summary><p>Pick a busy public spot such as the library steps or the main gate.</p></details>
+        <details><summary>Can I save items for later?</summary><p>Yes. Tap the heart on any listing, then use "Saved" on the listings page.</p></details>
+      </div>
+    </section>
+
+    <section class="newsletter">
+      <div class="newsletter-card">
+        <h2>Get the best campus deals</h2>
+        <p>One short email a week. No spam.</p>
+        <form id="newsletterForm" novalidate>
+          <input type="email" id="newsletterEmail" placeholder="you@student.ac.ke" aria-label="Email address" autocomplete="email">
+          <button type="submit" class="btn">Subscribe</button>
+        </form>
+        <p id="newsletterMsg" role="status" aria-live="polite"></p>
+      </div>
+    </section>
+
   </main>
 
   <footer>
@@ -225,6 +188,7 @@
           <li><a href="catalog.html?category=Furniture">Furniture</a></li>
           <li><a href="catalog.html?category=Electronics">Electronics</a></li>
           <li><a href="catalog.html?category=Bikes">Bikes</a></li>
+          <li><a href="catalog.html?category=Sports">Sports</a></li>
         </ul>
       </div>
 
@@ -254,6 +218,7 @@
   </footer>
 
 
+  <script src="products.js"></script>
   <script src="cart.js"></script>
 </body>
 </html>

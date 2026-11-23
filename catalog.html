@@ -4,29 +4,30 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Listings - CampusMarket</title>
-  <link rel="icon" type="image/x-ic" href="campus market logo.png">
+  <link rel="icon" type="image/png" href="campus_market_logo.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
+  <script src="theme.js"></script>
 </head>
 <body>
 
   <header>
     <a href="index.html" class="logo-link">
-      <img src="campus market logo.png" alt="CampusMarket logo" class="logo-img">
+      <img src="campus_market_logo.png" alt="CampusMarket logo" class="logo-img">
       <span class="site-name">Campus<span class="highlight">Market</span></span>
     </a>
 
     <form class="search-form" id="headerSearchForm" action="catalog.html" method="get">
-      <input type="text" name="search" id="searchInput" class="search-box" placeholder="Search products, categories..." oninput="filterListings()">
+      <input type="text" name="search" id="searchInput" class="search-box" placeholder="Search products, categories...">
       <button type="submit" class="search-btn">Search</button>
     </form>
 
     <div class="header-icons">
       <a href="register.html">Account</a>
       <a href="index.html#how-it-works">Help</a>
-      <button id="cartIcon" class="cart-icon">
+      <button id="cartIcon" class="cart-icon" type="button" aria-label="Open cart">
         🛒 <span id="cartCount" class="cart-badge">0</span>
       </button>
       <div id="cartPanel" class="cart-panel">
@@ -40,12 +41,12 @@
   <!--category strip, doubles as the live filter buttons-->
   <nav class="category-strip">
     <ul>
-      <li><button class="category-btn active" data-category="all" onclick="setCategory('all')">All</button></li>
-      <li><button class="category-btn" data-category="Textbooks" onclick="setCategory('Textbooks')">📚 Textbooks</button></li>
-      <li><button class="category-btn" data-category="Furniture" onclick="setCategory('Furniture')">🛋️ Furniture</button></li>
-      <li><button class="category-btn" data-category="Electronics" onclick="setCategory('Electronics')">🔌 Electronics</button></li>
-      <li><button class="category-btn" data-category="Bikes" onclick="setCategory('Bikes')">🚲 Bikes</button></li>
-      <li><button class="category-btn" data-category="Sports" onclick="setCategory('Sports')">🎽 Sports</button></li>
+      <li><button class="category-btn active" data-category="all">All</button></li>
+      <li><button class="category-btn" data-category="Textbooks"> Textbooks</button></li>
+      <li><button class="category-btn" data-category="Furniture"> Furniture</button></li>
+      <li><button class="category-btn" data-category="Electronics"> Electronics</button></li>
+      <li><button class="category-btn" data-category="Bikes"> Bikes</button></li>
+      <li><button class="category-btn" data-category="Sports"> Sports</button></li>
     </ul>
   </nav>
 
@@ -56,126 +57,60 @@
       <p>Everything students on campus are selling right now.</p>
     </section>
 
-    <section id="listings">
+    <!-- loading state: shown before the fetch, hidden when it settles -->
+    <p id="loadStatus" class="load-status" role="status">Loading products...</p>
 
-      <div class="listing-grid">
+    <!-- failure state: the rest of the page keeps working -->
+    <div id="loadError" class="load-error" role="alert" hidden>
+      <p id="loadErrorText"></p>
+      <button type="button" class="btn" id="retryBtn">Try again</button>
+    </div>
 
-        <article class="listing" data-name="Calculus: Early Transcendentals, 8th ed." data-category="Textbooks" data-price="1400">
-          <img src="Textbook.png" alt="Calculus textbook" class="listing-img">
-          <p class="category">Textbooks</p>
-          <h3>Calculus: Early Transcendentals, 8th ed.</h3>
-          <p class="rating">★★★★☆ (24)</p>
-          <p>Spine is fine, some pencil notes in the early chapters. No pages missing.</p>
-          <p class="meta">Engineering Block - Kelvin O.</p>
-          <p class="price-row">
-            <span class="price">KSh 1,400</span>
-            <span class="old-price">KSh 2,200</span>
-            <span class="discount-badge">-36%</span>
-          </p>
-          <label>Qty:
-            <input type="number" min="1" value="1" class="qty-input" oninput="updateTotal(this)">
+    <!-- everything below is built from products.json by app.js -->
+    <div id="catalogContent" hidden>
+
+      <section class="gallery" aria-label="Listing gallery">
+        <div class="gallery-main">
+          <button type="button" class="gallery-nav" id="galleryPrev" aria-label="Previous listing">&#8249;</button>
+          <div class="gallery-stage">
+            <img id="galleryImage" alt="Photo of the selected listing">
+            <p id="galleryEmpty" class="gallery-empty" style="display:none">No listings to show.</p>
+          </div>
+          <button type="button" class="gallery-nav" id="galleryNext" aria-label="Next listing">&#8250;</button>
+        </div>
+        <p class="gallery-caption"><span id="galleryTitle"></span><span id="galleryPrice"></span></p>
+        <div id="galleryThumbs" class="gallery-thumbs"></div>
+      </section>
+
+      <p id="noResults" class="no-results" style="display:none">No listings match your search. Try another word or pick "All".</p>
+
+      <section id="listings">
+        <div class="toolbar">
+          <label>Sort
+            <select id="sortSelect">
+              <option value="default">Featured</option>
+              <option value="low">Price: low to high</option>
+              <option value="high">Price: high to low</option>
+              <option value="rating">Top rated</option>
+              <option value="az">Name A&ndash;Z</option>
+            </select>
           </label>
-          <p class="line-total">Total: KSh 1400</p>
-          <button class="add-to-cart-btn">Add to Cart</button>
-        </article>
-
-        <article class="listing" data-name="Desk lamp with LED bulb" data-category="Furniture" data-price="850">
-          <img src="lamp.png" alt="Desk lamp" class="listing-img">
-          <p class="category">Furniture</p>
-          <h3>Desk lamp with LED bulb</h3>
-          <p class="rating">★★★★★ (9)</p>
-          <p>Clamps onto a desk. Has 3 brightness settings. Small scuff on the base.</p>
-          <p class="meta">Hall 4 - Amina W.</p>
-          <p class="price-row">
-            <span class="price">KSh 850</span>
-            <span class="old-price">KSh 1,200</span>
-            <span class="discount-badge">-29%</span>
-          </p>
-          <label>Qty:
-            <input type="number" min="1" value="1" class="qty-input" oninput="updateTotal(this)">
+          <label>Price
+            <select id="priceSelect">
+              <option value="any">Any price</option>
+              <option value="lt2">Under KSh 2,000</option>
+              <option value="mid">KSh 2,000 &ndash; 5,000</option>
+              <option value="gt5">Over KSh 5,000</option>
+            </select>
           </label>
-          <p class="line-total">Total: KSh 850</p>
-          <button class="add-to-cart-btn">Add to Cart</button>
-        </article>
+          <button type="button" class="chip" id="savedToggle" aria-pressed="false">&hearts; Saved (0)</button>
+          <span class="result-count" id="resultCount" aria-live="polite"></span>
+        </div>
 
-        <article class="listing" data-name="Casio fx-991EX Calculator" data-category="Electronics" data-price="2100">
-          <img src="calculator.png" alt="Scientific calculator" class="listing-img">
-          <p class="category">Electronics</p>
-          <h3>Casio fx-991EX Calculator</h3>
-          <p class="rating">★★★★☆ (41)</p>
-          <p>Allowed in exams. Barely used, comes with the manual and slide cover.</p>
-          <p class="meta">Science Library - Tom N.</p>
-          <p class="price-row">
-            <span class="price">KSh 2,100</span>
-            <span class="old-price">KSh 2,800</span>
-            <span class="discount-badge">-25%</span>
-          </p>
-          <label>Qty:
-            <input type="number" min="1" value="1" class="qty-input" oninput="updateTotal(this)">
-          </label>
-          <p class="line-total">Total: KSh 2100</p>
-          <button class="add-to-cart-btn">Add to Cart</button>
-        </article>
+        <div class="listing-grid" id="listingGrid"></div>
+      </section>
 
-        <article class="listing" data-name="Commuter Bike, 54cm frame" data-category="Bikes" data-price="9500">
-          <img src="commuter bike.png" alt="Commuter bike" class="listing-img">
-          <p class="category">Bikes</p>
-          <h3>Commuter Bike, 54cm frame</h3>
-          <p class="rating">★★★★☆ (17)</p>
-          <p>New brake pads and chain. Comes with a lock and front light.</p>
-          <p class="meta">Main Gate - Priya S.</p>
-          <p class="price-row">
-            <span class="price">KSh 9,500</span>
-            <span class="old-price">KSh 12,000</span>
-            <span class="discount-badge">-21%</span>
-          </p>
-          <label>Qty:
-            <input type="number" min="1" value="1" class="qty-input" oninput="updateTotal(this)">
-          </label>
-          <p class="line-total">Total: KSh 9500</p>
-          <button class="add-to-cart-btn">Add to Cart</button>
-        </article>
-
-        <article class="listing" data-name="Mini Fridge, 45L" data-category="Electronics" data-price="6200">
-          <img src="minifridge.png" alt="Mini fridge" class="listing-img">
-          <p class="category">Furniture</p>
-          <h3>Mini Fridge, 45L</h3>
-          <p class="rating">★★★☆☆ (6)</p>
-          <p>Quiet and small enough for a dorm room. Has a small freezer part too.</p>
-          <p class="meta">Hall 2 - Daniel M.</p>
-          <p class="price-row">
-            <span class="price">KSh 6,200</span>
-            <span class="old-price">KSh 8,000</span>
-            <span class="discount-badge">-23%</span>
-          </p>
-          <label>Qty:
-            <input type="number" min="1" value="1" class="qty-input" oninput="updateTotal(this)">
-          </label>
-          <p class="line-total">Total: KSh 6200</p>
-          <button class="add-to-cart-btn">Add to Cart</button>
-        </article>
-
-        <article class="listing" data-name="2-Person Tent" data-category="Sports" data-price="3750">
-          <img src="tent.png" alt="Two person tent" class="listing-img">
-          <p class="category">Sports</p>
-          <h3>2-Person Tent</h3>
-          <p class="rating">★★★★★ (13)</p>
-          <p>Only used twice. All poles and pegs included with the bag.</p>
-          <p class="meta">Sports Centre - Lucy A.</p>
-          <p class="price-row">
-            <span class="price">KSh 3,750</span>
-            <span class="old-price">KSh 5,000</span>
-            <span class="discount-badge">-25%</span>
-          </p>
-          <label>Qty:
-            <input type="number" min="1" value="1" class="qty-input" oninput="updateTotal(this)">
-          </label>
-          <p class="line-total">Total: KSh 3750</p>
-          <button class="add-to-cart-btn">Add to Cart</button>
-        </article>
-
-      </div>
-    </section>
+    </div>
 
   </main>
 
@@ -195,6 +130,7 @@
           <li><a href="catalog.html?category=Furniture">Furniture</a></li>
           <li><a href="catalog.html?category=Electronics">Electronics</a></li>
           <li><a href="catalog.html?category=Bikes">Bikes</a></li>
+          <li><a href="catalog.html?category=Sports">Sports</a></li>
         </ul>
       </div>
 
@@ -223,6 +159,26 @@
     </div>
   </footer>
 
+  <dialog class="qv" id="quickView">
+    <button type="button" class="qv-close" aria-label="Close quick view">&times;</button>
+    <div class="qv-body">
+      <img id="qvImg" alt="Photo of the listing in quick view">
+      <div>
+        <p class="category" id="qvCat"></p>
+        <h3 id="qvTitle"></h3>
+        <p id="qvDesc"></p>
+        <p class="price" id="qvPrice"></p>
+        <p class="qty-error" id="qvError" aria-live="polite"></p>
+        <div class="qv-actions">
+          <button type="button" class="btn" id="qvAdd">Add to cart</button>
+          <button type="button" class="chip" id="qvWish"></button>
+          <button type="button" class="chip" id="qvShare">Share</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="products.js"></script>
   <script src="app.js"></script>
   <script src="cart.js"></script>
 </body>

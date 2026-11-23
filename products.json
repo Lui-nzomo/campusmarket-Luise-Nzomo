@@ -1,0 +1,80 @@
+[
+  {
+    "id": "calculus-textbook",
+    "name": "Calculus: Early Transcendentals, 8th ed.",
+    "category": "Textbooks",
+    "price": 1400,
+    "oldPrice": 2200,
+    "rating": 4,
+    "reviews": 24,
+    "description": "Spine is fine, some pencil notes in the early chapters. No pages missing.",
+    "seller": "Engineering Block - Kelvin O.",
+    "image": "Textbook.png",
+    "alt": "Orange and blue calculus textbook cover with integral and fraction symbols"
+  },
+  {
+    "id": "desk-lamp",
+    "name": "Desk lamp with LED bulb",
+    "category": "Furniture",
+    "price": 850,
+    "oldPrice": 1200,
+    "rating": 5,
+    "reviews": 9,
+    "description": "Clamps onto a desk. Has 3 brightness settings. Small scuff on the base.",
+    "seller": "Hall 4 - Amina W.",
+    "image": "lamp.png",
+    "alt": "Black adjustable-arm desk lamp switched on beside a small potted plant"
+  },
+  {
+    "id": "casio-calculator",
+    "name": "Casio fx-991EX Calculator",
+    "category": "Electronics",
+    "price": 2100,
+    "oldPrice": 2800,
+    "rating": 4,
+    "reviews": 41,
+    "description": "Allowed in exams. Barely used, comes with the manual and slide cover.",
+    "seller": "Science Library - Tom N.",
+    "image": "calculator.png",
+    "alt": "Black scientific calculator with a display, keypad and a list of its functions"
+  },
+  {
+    "id": "commuter-bike",
+    "name": "Commuter Bike, 54cm frame",
+    "category": "Bikes",
+    "price": 9500,
+    "oldPrice": 12000,
+    "rating": 4,
+    "reviews": 17,
+    "description": "New brake pads and chain. Comes with a lock and front light.",
+    "seller": "Main Gate - Priya S.",
+    "image": "commuter_bike.png",
+    "alt": "Dark teal commuter bike with tan-wall tyres and disc brakes parked on a street"
+  },
+  {
+    "id": "mini-fridge",
+    "name": "Mini Fridge, 45L",
+    "category": "Electronics",
+    "price": 6200,
+    "oldPrice": 8000,
+    "rating": 3,
+    "reviews": 6,
+    "description": "Quiet and small enough for a dorm room. Has a small freezer part too.",
+    "seller": "Hall 2 - Daniel M.",
+    "image": "minifridge.png",
+    "alt": "Small black mini fridge with its door open, showing fruit, cans and bottles inside"
+  },
+  {
+    "id": "two-person-tent",
+    "name": "2-Person Tent",
+    "category": "Sports",
+    "price": 3750,
+    "oldPrice": 5000,
+    "rating": 5,
+    "reviews": 13,
+    "description": "Only used twice. All poles and pegs included with the bag.",
+    "seller": "Sports Centre - Lucy A.",
+    "image": "tent.png",
+    "alt": "Grey and teal two-person dome tent with its door flap open"
+  }
+]

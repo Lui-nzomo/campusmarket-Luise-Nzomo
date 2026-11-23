@@ -4,17 +4,18 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Register - CampusMarket</title>
-  <link rel="icon" type="image/x-ic" href="campus market logo.png">
+  <link rel="icon" type="image/png" href="campus_market_logo.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
+  <script>try{var t=JSON.parse(localStorage.getItem("theme"));if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 </head>
 <body>
 
   <header>
     <a href="index.html" class="logo-link">
-      <img src="campus market logo.png" alt="CampusMarket logo" class="logo-img">
+      <img src="campus_market_logo.png" alt="CampusMarket logo" class="logo-img">
       <span class="site-name">Campus<span class="highlight">Market</span></span>
     </a>
 
@@ -26,7 +27,7 @@
     <div class="header-icons">
       <a href="register.html">Account</a>
       <a href="index.html#how-it-works">Help</a>
-      <button id="cartIcon" class="cart-icon">
+      <button id="cartIcon" class="cart-icon" type="button" aria-label="Open cart">
         🛒 <span id="cartCount" class="cart-badge">0</span>
       </button>
       <div id="cartPanel" class="cart-panel">
@@ -49,25 +50,26 @@
 
         <div class="form-group">
           <label for="fullName">Full Name</label>
-          <input type="text" id="fullName" name="fullName">
-          <p class="error-message" id="fullNameError"></p>
+          <input type="text" id="fullName" name="fullName" autocomplete="name">
+          <p class="error-message" aria-live="polite" id="fullNameError"></p>
         </div>
 
         <div class="form-group">
           <label for="email">Email</label>
-          <input type="email" id="email" name="email">
-          <p class="error-message" id="emailError"></p>
+          <input type="email" id="email" name="email" autocomplete="email">
+          <p class="error-message" aria-live="polite" id="emailError"></p>
         </div>
 
         <div class="form-group">
           <label for="password">Password</label>
-          <input type="password" id="password" name="password">
+          <input type="password" id="password" name="password" autocomplete="new-password">
+          <p class="error-message" aria-live="polite" id="passwordError"></p>
         </div>
 
         <div class="form-group">
           <label for="confirmPassword">Confirm Password</label>
-          <input type="password" id="confirmPassword" name="confirmPassword">
-          <p class="error-message" id="confirmPasswordError"></p>
+          <input type="password" id="confirmPassword" name="confirmPassword" autocomplete="new-password">
+          <p class="error-message" aria-live="polite" id="confirmPasswordError"></p>
         </div>
 
         <div class="form-group checkbox-group">
@@ -77,7 +79,7 @@
 
         <button type="submit" class="btn">Create Account</button>
 
-        <p id="formMessage"></p>
+        <p id="formMessage" role="status" aria-live="polite"></p>
 
       </form>
     </section>
@@ -100,6 +102,7 @@
           <li><a href="catalog.html?category=Furniture">Furniture</a></li>
           <li><a href="catalog.html?category=Electronics">Electronics</a></li>
           <li><a href="catalog.html?category=Bikes">Bikes</a></li>
+          <li><a href="catalog.html?category=Sports">Sports</a></li>
         </ul>
       </div>
 
